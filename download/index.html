@@ -54,18 +54,32 @@ animation:fadeUp .7s ease;
 }
 
 .logo{
-width:90px;
-height:90px;
+width:104px;
+height:104px;
 margin:auto;
 border-radius:50%;
-background:linear-gradient(135deg,#4f46e5,#7c3aed);
+padding:4px;
+background:linear-gradient(135deg,#4f46e5,#7c3aed,#a855f7);
 display:flex;
 justify-content:center;
 align-items:center;
-color:white;
-font-size:40px;
-font-weight:bold;
-animation:pulse 2s infinite;
+box-shadow:0 10px 25px rgba(79,70,229,.28);
+animation:floatGlow 3.2s ease-in-out infinite;
+transition:transform .35s ease, box-shadow .35s ease;
+}
+
+.logo:hover{
+transform:scale(1.08) rotate(3deg);
+box-shadow:0 14px 32px rgba(124,58,237,.4);
+}
+
+.logo img{
+width:100%;
+height:100%;
+object-fit:cover;
+border-radius:50%;
+background:white;
+display:block;
 }
 
 h1{
@@ -219,9 +233,15 @@ z-index:9999;
 100%{transform:rotate(360deg);}
 }
 
-@keyframes pulse{
-0%,100%{transform:scale(1);}
-50%{transform:scale(1.08);}
+@keyframes floatGlow{
+0%,100%{
+transform:translateY(0) scale(1);
+box-shadow:0 10px 25px rgba(79,70,229,.28);
+}
+50%{
+transform:translateY(-7px) scale(1.03);
+box-shadow:0 16px 34px rgba(124,58,237,.42);
+}
 }
 
 @keyframes fadeUp{
@@ -244,7 +264,9 @@ transform:none;
 
 <div class="card">
 
-<div class="logo">🔒</div>
+<div class="logo">
+<img src="https://yanuar-moga.github.io/assets/logo.jpg" alt="Logo Gateway">
+</div>
 
 <h1>Secure Download Gateway</h1>
 
